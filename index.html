@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Auralux | Wireless Earbuds</title>
+  <style>
+    /* -----------------------------------------------
+      MODERN DARK THEME | MOBILE-FIRST | NEON GREEN
+    ----------------------------------------------- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, sans-serif;
+    }
+
+    body {
+      background-color: #0A0C12;
+      color: #EFF3F6;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    /* custom scroll */
+    ::-webkit-scrollbar {
+      width: 5px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #1E1F2A;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2CFF6E;
+      border-radius: 10px;
+    }
+
+    /* container & layout */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    /* header + nav */
+    .navbar {
+      background: #0D0F17;
+      padding: 1rem 0;
+      border-bottom: 1px solid #232534;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(10px);
+      background: rgba(13, 15, 23, 0.9);
+    }
+    .nav-wrapper {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+    }
+    .logo {
+      font-size: 1.7rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      background: linear-gradient(135deg, #FFFFFF 0%, #2CFF6E 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .nav-btn {
+      background: transparent;
+      border: none;
+      color: #C0C5D0;
+      font-size: 0.95rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: 0.2s;
+      padding: 0.4rem 0;
+    }
+    .nav-btn:hover, .nav-btn.active {
+      color: #2CFF6E;
+    }
+    .cart-icon {
+      position: relative;
+      font-size: 1.4rem;
+    }
+    .cart-count {
+      background: #2CFF6E;
+      color: #0A0C12;
+      font-size: 0.7rem;
+      font-weight: bold;
+      border-radius: 30px;
+      padding: 0.15rem 0.45rem;
+      position: absolute;
+      top: -10px;
+      right: -14px;
+    }
+
+    /* buttons */
+    .btn-primary {
+      background: #2CFF6E;
+      border: none;
+      padding: 0.75rem 1.5rem;
+      border-radius: 60px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: #0A0C12;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: 0 4px 10px rgba(44, 255, 110, 0.2);
+    }
+    .btn-primary:hover {
+      background: #1fdd59;
+      transform: scale(0.98);
+      box-shadow: 0 6px 14px rgba(44, 255, 110, 0.3);
+    }
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid #2CFF6E;
+      color: #2CFF6E;
+      padding: 0.7rem 1.4rem;
+      border-radius: 60px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .btn-outline:hover {
+      background: #2CFF6E20;
+    }
+
+    /* Cards grid */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.8rem;
+      margin: 2rem 0;
+    }
+    .product-card {
+      background: #13161F;
+      border-radius: 28px;
+      padding: 1.2rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+      border: 1px solid #23242F;
+    }
+    .product-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 30px -12px rgba(44, 255, 110, 0.15);
+      border-color: #2CFF6E50;
+    }
+    .product-img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: contain;
+      background: #0B0D14;
+      border-radius: 24px;
+      padding: 0.8rem;
+    }
+    .product-title {
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-top: 0.8rem;
+    }
+    .product-desc {
+      font-size: 0.8rem;
+      color: #9AA2B5;
+      margin: 0.4rem 0;
+    }
+    .price {
+      color: #2CFF6E;
+      font-weight: 800;
+      font-size: 1.3rem;
+      margin: 0.6rem 0;
+    }
+    .category-badge {
+      display: inline-block;
+      background: #232534;
+      border-radius: 30px;
+      padding: 0.2rem 0.8rem;
+      font-size: 0.7rem;
+      margin-right: 0.5rem;
+      color: #BBC3D0;
+    }
+
+    /* FILTER & SEARCH */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin: 1.5rem 0 1rem;
+    }
+    .search-input {
+      background: #1A1C26;
+      border: 1px solid #2A2D3A;
+      padding: 0.7rem 1rem;
+      border-radius: 48px;
+      color: white;
+      width: 220px;
+      outline: none;
+    }
+    .search-input:focus {
+      border-color: #2CFF6E;
+    }
+    .filter-group {
+      display: flex;
+      gap: 0.6rem;
+    }
+    .filter-chip {
+      background: #1A1C26;
+      padding: 0.45rem 1rem;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: 0.1s;
+    }
+    .filter-chip.active-filter {
+      background: #2CFF6E;
+      color: #0A0C12;
+      font-weight: 600;
+    }
+
+    /* Details page */
+    .details-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+      margin: 2rem 0;
+    }
+    @media (min-width: 768px) {
+      .details-wrapper {
+        flex-direction: row;
+        align-items: flex-start;
+      }
+    }
+    .detail-image img {
+      width: 100%;
+      max-width: 380px;
+      border-radius: 32px;
+      background: #10121C;
+    }
+    .features-list {
+      margin: 1rem 0;
+      padding-left: 1.2rem;
+    }
+    .features-list li {
+      margin: 0.5rem 0;
+    }
+
+    /* Cart table */
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #13161F;
+      border-radius: 24px;
+      padding: 1rem;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+    }
+    .cart-item-info {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex: 2;
+    }
+    .cart-img {
+      width: 60px;
+      height: 60px;
+      object-fit: contain;
+      background: #0A0C12;
+      border-radius: 16px;
+    }
+    .qty-control {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .qty-btn {
+      background: #2A2D3A;
+      border: none;
+      width: 28px;
+      height: 28px;
+      border-radius: 30px;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .remove-btn {
+      background: none;
+      border: none;
+      color: #FF6B6B;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    /* toast */
+    .toast {
+      position: fixed;
+      bottom: 25px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #2CFF6E;
+      color: #0A0C12;
+      padding: 0.7rem 1.5rem;
+      border-radius: 60px;
+      font-weight: 600;
+      z-index: 1000;
+      animation: fadeInUp 0.3s ease;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateX(-50%) translateY(20px);}
+      to { opacity: 1; transform: translateX(-50%) translateY(0);}
+    }
+
+    /* auth forms */
+    .auth-container {
+      max-width: 400px;
+      margin: 3rem auto;
+      background: #13161F;
+      padding: 2rem;
+      border-radius: 32px;
+      border: 1px solid #2A2E40;
+    }
+    .auth-input {
+      width: 100%;
+      background: #1E212C;
+      border: 1px solid #2F3342;
+      padding: 0.9rem;
+      border-radius: 28px;
+      margin: 0.7rem 0;
+      color: white;
+    }
+    .error-msg {
+      color: #FF8A8A;
+      font-size: 0.75rem;
+      margin-top: -0.3rem;
+    }
+    .success-screen {
+      text-align: center;
+      margin: 4rem auto;
+    }
+    .checkmark {
+      font-size: 5rem;
+      color: #2CFF6E;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem;
+      border-top: 1px solid #20222E;
+      margin-top: 3rem;
+      font-size: 0.8rem;
+    }
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+
+<div id="app"></div>
+
+<script>
+  // ----------------------------- DATA MODELS -----------------------------
+  const PRODUCTS = [
+    { id: "p1", name: "AuraBuds X1", shortDesc: "Ultra-sleek, 30h battery", description: "Experience immersive sound with Active Noise Cancellation and ergonomic fit. Perfect for daily commute.", features: ["ANC up to 40dB", "30h total playback", "IPX5 water resistant"], price: 2499, image: "image/aurabudsx1.jpg", category: "popular" },
+    { id: "p2", name: "EchoPods Pro", shortDesc: "Hi-Fi sound + wireless charging", description: "Studio-quality tuning and low-latency gaming mode. Wireless charging case included.", features: ["Wireless charging", "Low latency mode", "EQ customizer"], price: 3299, image: "image/echopodspro.webp", category: "featured" },
+    { id: "p3", name: "ZenBuds Lite", shortDesc: "Everyday comfort, rich bass", description: "Lightweight design, all-day comfort and deep bass. Perfect for workouts.", features: ["Ergonomic wingtips", "18h playtime", "Fast Pair"], price: 1699, image: "https://placehold.co/400x400/1A1C28/2CFF6E?text=ZenBuds+Lite", category: "popular" },
+    { id: "p4", name: "Vortex Core", shortDesc: "Gaming grade 45ms low latency", description: "RGB touch control, advanced codec support. Ideal for mobile gamers.", features: ["45ms ultra low latency", "RGB touch panel", "20h battery"], price: 3999, image: "https://placehold.co/400x400/1A1C28/2CFF6E?text=Vortex+Core", category: "featured" },
+    { id: "p5", name: "AuraBuds Air", shortDesc: "Open-ear design, secure fit", description: "Open-ear comfort with spatial audio. Never miss your surroundings.", features: ["Open-ear design", "Spatial Audio", "27h battery"], price: 2799, image: "https://placehold.co/400x400/1A1C28/2CFF6E?text=AuraBuds+Air", category: "popular" }
+  ];
+
+  // ---------- localStorage helpers ----------
+  let currentUser = null;
+  let cart = []; // { id, quantity }
+
+  function saveUserSession(user) { if(user) localStorage.setItem("user", JSON.stringify(user)); else localStorage.removeItem("user"); }
+  function loadUserSession() { const u = localStorage.getItem("user"); if(u) currentUser = JSON.parse(u); else currentUser = null; }
+  function saveCart() { localStorage.setItem("cart", JSON.stringify(cart)); }
+  function loadCart() { const stored = localStorage.getItem("cart"); if(stored) cart = JSON.parse(stored); else cart = []; }
+
+  // cart helpers
+  function addToCart(productId, qty = 1) {
+    const existing = cart.find(i => i.id === productId);
+    if(existing) existing.quantity += qty;
+    else cart.push({ id: productId, quantity: qty });
+    saveCart();
+    showToast("✓ Added to cart");
+    updateCartCountUI();
+    if(currentView === 'cart') renderCartPage();
+  }
+  function updateQuantity(productId, newQty) {
+    const idx = cart.findIndex(i => i.id === productId);
+    if(idx !== -1) {
+      if(newQty <= 0) cart.splice(idx,1);
+      else cart[idx].quantity = newQty;
+      saveCart();
+      updateCartCountUI();
+      if(currentView === 'cart') renderCartPage();
+      if(currentView === 'checkout') renderCheckoutPage();
+    }
+  }
+  function removeItem(productId) {
+    cart = cart.filter(i => i.id !== productId);
+    saveCart();
+    updateCartCountUI();
+    if(currentView === 'cart') renderCartPage();
+    if(currentView === 'checkout') renderCheckoutPage();
+  }
+  function getCartItemsWithDetails() {
+    return cart.map(item => {
+      const product = PRODUCTS.find(p => p.id === item.id);
+      return { ...item, product };
+    }).filter(i => i.product);
+  }
+  function cartTotal() {
+    return getCartItemsWithDetails().reduce((sum, i) => sum + (i.product.price * i.quantity), 0);
+  }
+  function updateCartCountUI() {
+    const totalQty = cart.reduce((sum,i)=> sum + i.quantity,0);
+    const badges = document.querySelectorAll('.cart-count');
+    badges.forEach(b => {
+      if(b) b.innerText = totalQty;
+      if(totalQty === 0) b.innerText = '';
+    });
+  }
+
+  // toast
+  let toastTimeout;
+  function showToast(msg, duration=2000) {
+    const existing = document.querySelector('.toast');
+    if(existing) existing.remove();
+    const toast = document.createElement('div');
+    toast.className = 'toast';
+    toast.innerText = msg;
+    document.body.appendChild(toast);
+    if(toastTimeout) clearTimeout(toastTimeout);
+    toastTimeout = setTimeout(() => toast.remove(), duration);
+  }
+
+  // ---------- routing (SPA style) ----------
+  let currentView = 'home'; // home, details, cart, checkout, success, auth(login/signup)
+  let selectedProductId = null;
+
+  function navigateTo(view, productId=null) {
+    if(!currentUser && view !== 'auth' && view !== 'login' && view !== 'signup') {
+      view = 'auth';
+      showToast("Please login first");
+    }
+    currentView = view;
+    if(productId) selectedProductId = productId;
+    render();
+  }
+
+  // --------------------- AUTH UI --------------------
+  function renderAuth(mode = 'login') {
+    const container = document.getElementById('app');
+    const isLogin = mode === 'login';
+    container.innerHTML = `
+      <div class="container">
+        <div class="auth-container">
+          <h2 style="margin-bottom: 1rem;">${isLogin ? 'Welcome Back' : 'Create Account'}</h2>
+          <form id="authForm">
+            <input type="email" id="email" class="auth-input" placeholder="Email address" required>
+            <input type="password" id="password" class="auth-input" placeholder="Password (min 6 chars)" required>
+            <div id="authError" class="error-msg"></div>
+            <button type="submit" class="btn-primary" style="width:100%; margin-top:1rem;">${isLogin ? 'Sign In' : 'Sign Up'}</button>
+          </form>
+          <p style="text-align:center; margin-top:1.5rem;">
+            ${isLogin ? "Don't have an account? " : "Already have an account? "}
+            <button class="nav-btn" id="toggleAuthBtn" style="color:#2CFF6E;">${isLogin ? 'Sign up' : 'Log in'}</button>
+          </p>
+        </div>
+      </div>
+    `;
+    const form = document.getElementById('authForm');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value;
+      const errorDiv = document.getElementById('authError');
+      if(!email.includes('@') || email.length < 4) { errorDiv.innerText = 'Valid email required'; return; }
+      if(password.length < 6) { errorDiv.innerText = 'Password must be 6+ characters'; return; }
+      if(isLogin) {
+        const stored = localStorage.getItem(`user_${email}`);
+        if(stored && JSON.parse(stored).password === password) {
+          const user = { email, name: email.split('@')[0] };
+          currentUser = user;
+          saveUserSession(user);
+          showToast(`Welcome back ${user.name}`);
+          navigateTo('home');
+        } else {
+          errorDiv.innerText = 'Invalid credentials';
+        }
+      } else {
+        // signup
+        localStorage.setItem(`user_${email}`, JSON.stringify({ email, password }));
+        const user = { email, name: email.split('@')[0] };
+        currentUser = user;
+        saveUserSession(user);
+        showToast('Account created!');
+        navigateTo('home');
+      }
+    });
+    document.getElementById('toggleAuthBtn')?.addEventListener('click', () => {
+      renderAuth(isLogin ? 'signup' : 'login');
+    });
+  }
+
+  // ---------- HOME PAGE (Product list + filters/search) ----------
+  let activeFilter = 'all';
+  let searchQuery = '';
+  function renderHomePage() {
+    let filtered = [...PRODUCTS];
+    if(activeFilter !== 'all') filtered = filtered.filter(p => p.category === activeFilter);
+    if(searchQuery.trim() !== '') filtered = filtered.filter(p => p.name.toLowerCase().includes(searchQuery.toLowerCase()) || p.shortDesc.toLowerCase().includes(searchQuery.toLowerCase()));
+    const container = document.getElementById('app');
+    container.innerHTML = `
+      <div class="container">
+        <div class="filter-bar">
+          <input type="text" id="searchInput" class="search-input" placeholder="Search earbuds..." value="${searchQuery.replace(/"/g, '&quot;')}">
+          <div class="filter-group">
+            <div class="filter-chip ${activeFilter === 'all' ? 'active-filter' : ''}" data-filter="all">All</div>
+            <div class="filter-chip ${activeFilter === 'popular' ? 'active-filter' : ''}" data-filter="popular">Popular</div>
+            <div class="filter-chip ${activeFilter === 'featured' ? 'active-filter' : ''}" data-filter="featured">Featured</div>
+          </div>
+        </div>
+        <div class="products-grid" id="productsGrid"></div>
+      </div>
+    `;
+    const grid = document.getElementById('productsGrid');
+    if(filtered.length === 0) grid.innerHTML = '<p style="text-align:center;">No earbuds found 🎧</p>';
+    filtered.forEach(prod => {
+      const card = document.createElement('div');
+      card.className = 'product-card';
+      card.innerHTML = `
+        <img class="product-img" src="${prod.image}" alt="${prod.name}" loading="lazy">
+        <div class="product-title">${prod.name}</div>
+        <div class="product-desc">${prod.shortDesc}</div>
+        <div class="price">₱${prod.price.toLocaleString()}</div>
+        <div><span class="category-badge">${prod.category}</span></div>
+        <button class="btn-primary add-cart-btn" style="width:100%; margin-top:12px;">Add to Cart</button>
+      `;
+      card.querySelector('.add-cart-btn').addEventListener('click', (e) => {
+        e.stopPropagation();
+        addToCart(prod.id, 1);
+        updateCartCountUI();
+      });
+      card.addEventListener('click', (e) => {
+        if(e.target.classList.contains('add-cart-btn')) return;
+        navigateTo('details', prod.id);
+      });
+      grid.appendChild(card);
+    });
+    document.getElementById('searchInput').addEventListener('input', (e) => { searchQuery = e.target.value; renderHomePage(); });
+    document.querySelectorAll('.filter-chip').forEach(chip => {
+      chip.addEventListener('click', () => { activeFilter = chip.dataset.filter; renderHomePage(); });
+    });
+  }
+
+  // PRODUCT DETAILS
+  function renderDetailsPage() {
+    const product = PRODUCTS.find(p => p.id === selectedProductId);
+    if(!product) return navigateTo('home');
+    const container = document.getElementById('app');
+    container.innerHTML = `
+      <div class="container">
+        <button class="btn-outline" id="backHomeBtn" style="margin: 1rem 0;">← Back to Shop</button>
+        <div class="details-wrapper">
+          <div class="detail-image"><img src="${product.image}" alt="${product.name}"></div>
+          <div>
+            <h1>${product.name}</h1>
+            <p>${product.description}</p>
+            <ul class="features-list">${product.features.map(f => `<li>🔊 ${f}</li>`).join('')}</ul>
+            <div class="price">₱${product.price.toLocaleString()}</div>
+            <button id="addToCartDetail" class="btn-primary" style="margin-top:1rem;">Add to Cart</button>
+            <button id="buyNowDetail" class="btn-outline" style="margin-left:0.8rem;">Buy Now</button>
+          </div>
+        </div>
+      </div>
+    `;
+    document.getElementById('backHomeBtn').onclick = () => navigateTo('home');
+    document.getElementById('addToCartDetail').onclick = () => { addToCart(product.id,1); updateCartCountUI(); };
+    document.getElementById('buyNowDetail').onclick = () => { addToCart(product.id,1); navigateTo('cart'); };
+  }
+
+  // SHOPPING CART
+  function renderCartPage() {
+    const cartItems = getCartItemsWithDetails();
+    const container = document.getElementById('app');
+    if(cartItems.length === 0) {
+      container.innerHTML = `<div class="container"><h2>Your Bag</h2><p>Your cart is empty 🛒</p><button class="btn-primary" id="continueShopBtn">Continue Shopping</button></div>`;
+      document.getElementById('continueShopBtn')?.addEventListener('click',()=>navigateTo('home'));
+      return;
+    }
+    let total = 0;
+    container.innerHTML = `<div class="container"><h2>🛍️ Your Bag</h2><div id="cartList"></div><div style="text-align:right; margin:1rem 0;"><h3>Total: ₱<span id="cartTotalSpan">0</span></h3><button id="checkoutBtnCart" class="btn-primary">Proceed to Checkout</button></div></div>`;
+    const cartDiv = document.getElementById('cartList');
+    cartItems.forEach(item => {
+      const subtotal = item.product.price * item.quantity;
+      total += subtotal;
+      const itemDiv = document.createElement('div');
+      itemDiv.className = 'cart-item';
+      itemDiv.innerHTML = `
+        <div class="cart-item-info">
+          <img class="cart-img" src="${item.product.image}">
+          <div><strong>${item.product.name}</strong><br>₱${item.product.price}</div>
+        </div>
+        <div class="qty-control">
+          <button class="qty-btn" data-id="${item.product.id}" data-delta="-1">-</button>
+          <span>${item.quantity}</span>
+          <button class="qty-btn" data-id="${item.product.id}" data-delta="1">+</button>
+          <button class="remove-btn" data-id="${item.product.id}">🗑️</button>
+        </div>
+      `;
+      cartDiv.appendChild(itemDiv);
+    });
+    document.getElementById('cartTotalSpan').innerText = total.toLocaleString();
+    document.querySelectorAll('.qty-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const id = btn.dataset.id;
+        const delta = parseInt(btn.dataset.delta);
+        const currentItem = cart.find(i => i.id === id);
+        if(currentItem) updateQuantity(id, currentItem.quantity + delta);
+      });
+    });
+    document.querySelectorAll('.remove-btn').forEach(btn => {
+      btn.addEventListener('click', () => removeItem(btn.dataset.id));
+    });
+    document.getElementById('checkoutBtnCart').onclick = () => navigateTo('checkout');
+  }
+
+  // CHECKOUT
+  function renderCheckoutPage() {
+    const items = getCartItemsWithDetails();
+    if(items.length === 0) return navigateTo('cart');
+    const total = cartTotal();
+    const container = document.getElementById('app');
+    container.innerHTML = `
+      <div class="container" style="max-width:600px; margin:2rem auto;">
+        <h2>Checkout Summary</h2>
+        ${items.map(i => `<div style="display:flex; justify-content:space-between; border-bottom:1px solid #2A2D3A; padding:0.8rem 0;"><span>${i.product.name} x${i.quantity}</span><span>₱${(i.product.price * i.quantity).toLocaleString()}</span></div>`).join('')}
+        <h3 style="margin:1rem 0">Grand Total: ₱${total.toLocaleString()}</h3>
+        <button id="confirmOrderBtn" class="btn-primary">Confirm Order ✓</button>
+      </div>
+    `;
+    document.getElementById('confirmOrderBtn').onclick = () => {
+      cart = [];
+      saveCart();
+      updateCartCountUI();
+      navigateTo('success');
+      showToast("Order placed successfully!");
+    };
+  }
+
+  // ORDER SUCCESS
+  function renderSuccessPage() {
+    const container = document.getElementById('app');
+    container.innerHTML = `
+      <div class="container success-screen">
+        <div class="checkmark">✅</div>
+        <h1>Order Confirmed!</h1>
+        <p>Your wireless earbuds will arrive soon. Thank you for shopping with Auralux.</p>
+        <button id="orderAgainBtn" class="btn-primary" style="margin-top:2rem;">Order Again</button>
+      </div>
+    `;
+    document.getElementById('orderAgainBtn').onclick = () => navigateTo('home');
+  }
+
+  // ---------- MASTER RENDER ----------
+  function render() {
+    if(!currentUser && currentView !== 'auth' && currentView !== 'login' && currentView !== 'signup') {
+      currentView = 'auth';
+    }
+    if(currentView === 'auth') return renderAuth('login');
+    if(currentView === 'login') return renderAuth('login');
+    if(currentView === 'signup') return renderAuth('signup');
+    if(currentView === 'home') renderHomePage();
+    if(currentView === 'details') renderDetailsPage();
+    if(currentView === 'cart') renderCartPage();
+    if(currentView === 'checkout') renderCheckoutPage();
+    if(currentView === 'success') renderSuccessPage();
+    attachNavEvents();
+    updateCartCountUI();
+  }
+
+  function attachNavEvents() {
+    const homeBtn = document.getElementById('navHome');
+    const cartBtn = document.getElementById('navCart');
+    const logoutBtn = document.getElementById('navLogout');
+    if(homeBtn) homeBtn.onclick = () => navigateTo('home');
+    if(cartBtn) cartBtn.onclick = () => navigateTo('cart');
+    if(logoutBtn) logoutBtn.onclick = () => { currentUser = null; saveUserSession(null); cart = []; saveCart(); updateCartCountUI(); navigateTo('auth'); showToast("Logged out"); };
+  }
+
+  function initHeader() {
+    const headerDiv = document.createElement('div');
+    headerDiv.className = 'navbar';
+    headerDiv.innerHTML = `
+      <div class="container nav-wrapper">
+        <div class="logo">🎧 JAS BUDS</div>
+        <div class="nav-links">
+          <button class="nav-btn" id="navHome">Shop</button>
+          <button class="nav-btn" id="navCart">Cart <span class="cart-count" id="cartCountBadge"></span></button>
+          <button class="nav-btn" id="navLogout">Logout</button>
+        </div>
+      </div>
+    `;
+    document.body.prepend(headerDiv);
+    attachNavEvents();
+  }
+
+  function initApp() {
+    loadUserSession();
+    loadCart();
+    initHeader();
+    if(!currentUser) currentView = 'auth';
+    else currentView = 'home';
+    render();
+  }
+  initApp();
+</script>
+</body>
+</html>
